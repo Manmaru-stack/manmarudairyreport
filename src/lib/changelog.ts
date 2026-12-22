@@ -7,6 +7,11 @@ export type ChangelogEntry = {
 // 新しいバージョンをリリースしたら、配列の先頭に追記してください。
 export const changelogEntries: ChangelogEntry[] = [
   {
+    version: "1.1.1",
+    date: "2026-12-22",
+    items: ["ダッシュボードの残業時間で、平日に当たる祝日の作業が残業に集計されない不具合を修正（祝日に作業した人の残業時間が、これまでより増える場合があります）"],
+  },
+  {
     version: "1.1.0",
     date: "2026-10-08",
     items: [

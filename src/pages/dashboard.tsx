@@ -234,7 +234,7 @@ export default function DashboardPage() {
       await Promise.all(
         Array.from(years).map(async (year) => {
           try {
-            const response = await fetch(`https://holidays-jp.github.io/api/v1/${year}.json`);
+            const response = await fetch(`https://holidays-jp.github.io/api/v1/${year}/date.json`);
             if (!response.ok) {
               return;
             }
