@@ -77,6 +77,8 @@ function buildPieSlicePath(startAngle: number, endAngle: number) {
 }
 
 const OVERTIME_DAILY_THRESHOLD_HOURS = 7.5;
+// 1日の合計がこの時間を超える日は、累計時間のまとめ登録とみなして残業の集計から除外する
+const OVERTIME_DAILY_MAX_HOURS = 24;
 
 export default function DashboardPage() {
   const [startDate, setStartDate] = useState(() => {
@@ -294,6 +296,10 @@ export default function DashboardPage() {
     userDateHours.forEach((dateHours, user) => {
       let overtimeHours = 0;
       dateHours.forEach((hours, reportDate) => {
+        if (hours > OVERTIME_DAILY_MAX_HOURS) {
+          return;
+        }
+
         if (isWeekendOrHoliday(reportDate)) {
           overtimeHours += hours;
           return;
@@ -970,6 +976,9 @@ export default function DashboardPage() {
                     <CardContent className="flex h-full flex-col space-y-3 pt-0">
                       <div className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                         残業時間（土日祝を含む）
+                        <div className="text-xs font-normal text-muted-foreground">
+                          1日の合計が{OVERTIME_DAILY_MAX_HOURS}hを超える日は、まとめ登録とみなして除外
+                        </div>
                       </div>
                       {overtimeByUser.length === 0 ? (
                         <div className="flex flex-1 items-center justify-center text-sm text-muted-foreground">
